@@ -550,7 +550,7 @@ KOR (corrective invoice):
 |---|---|---|
 | Polish company (NIP) | `<NIP>` | Most common |
 | EU buyer with VAT-UE | `<KodUE>` + `<NrVatUE>` | KodUE is country prefix e.g. `DE` |
-| Non-EU buyer | `<KodKraju>` + `<NrID>` | Siblings in DaneIdentyfikacyjne, not nested |
+| Non-EU buyer | `<KodKraju>` + `<NrID>` | Siblings in DaneIdentyfikacyjne, not nested; `KodKraju` here is optional, but MF advises against putting the country code inside `NrID` (`CH9999999999`) |
 | No tax ID | `<BrakID>1</BrakID>` | Private individuals |
 
 `JST` and `GV` are mandatory in `Podmiot2` (`PODMIOT2_JST_MISSING`, `PODMIOT2_GV_MISSING`); always

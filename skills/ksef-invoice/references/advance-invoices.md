@@ -20,6 +20,9 @@ Additional elements after `RodzajFaktury`:
 The `FaWiersz` element is optional for advance invoices. If included, it follows the same rules
 as in standard invoices.
 
+`P_15` on a ZAL is the advance amount the invoice documents: a payment already received or one
+expected to be received.
+
 The `Zamowienie` element contains order lines (what the advance payment covers):
 
 ```xml
