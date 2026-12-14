@@ -86,13 +86,13 @@ With `StanPrzed`, duplicate `NrWierszaFa` values are expected. The validator ski
 
 ## Correcting Buyer Data (Podmiot2K)
 
-When the correction affects buyer identification data, include `Podmiot2K` with the incorrect
-data from the original invoice (to preserve the audit trail):
+When the correction changes buyer data other than the tax identifier (name, address), include
+`Podmiot2K` with the full buyer data from the original invoice:
 
 ```xml
 <Podmiot2K>
   <DaneIdentyfikacyjne>
-    <NIP>wrong_NIP</NIP>
+    <NIP>9876543210</NIP>  <!-- same identifier as in Podmiot2 -->
     <Nazwa>Incorrect name</Nazwa>
   </DaneIdentyfikacyjne>
   <Adres>
@@ -104,6 +104,10 @@ data from the original invoice (to preserve the audit trail):
 
 A buyer NIP cannot be corrected with a corrective invoice. A wrong NIP requires a correction to
 zero and then a new invoice with the correct NIP.
+
+A correction to zero carries the negated original amounts in `P_13_x`, `P_14_x` and `P_15`, not
+`0.00`. A correction of data only (name, address, dates) omits `P_13_x` and `P_14_x` and has
+`P_15 = 0.00`.
 
 ## KOR_ZAL and KOR_ROZ
 

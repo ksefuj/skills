@@ -30,7 +30,9 @@ Example with 23% and 8%:
 
 - `P_13_6_3`
 - `FaWiersz/P_12 = "0 EX"`
-- Buyer can use `KodKraju` + `NrID` (as siblings in DaneIdentyfikacyjne, not nested) or `BrakID`
+- Buyer can use `KodKraju` + `NrID` (as siblings in DaneIdentyfikacyjne, not nested) or `BrakID`.
+  `KodKraju` in `DaneIdentyfikacyjne` is optional (it stays required in `Adres`); do not merge the
+  country code into `NrID` (`CH9999999999`), which MF advises against
 - `Adnotacje/P_18 = 2`
 
 ## 4. Cross-Border Reverse Charge (Services Outside PL)

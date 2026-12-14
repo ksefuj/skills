@@ -47,8 +47,10 @@ Based on what the user wants to fix, determine the correction scenario:
 | Fix advance invoice (ZAL) | `KOR_ZAL` | Delta amounts + Zamowienie before/after |
 | Fix settlement invoice (ROZ) | `KOR_ROZ` | Delta amounts + FakturaZaliczkowa reference |
 | Wrong buyer NIP | `KOR` (to zero) + new `VAT` | The NIP cannot be changed: zero and reissue |
-| Wrong seller data (name, address) | `KOR` with `Podmiot1K` | Old data in Podmiot1K, correct in Podmiot1 |
-| Wrong buyer data (name, address, not NIP) | `KOR` with `Podmiot2K` | Old data in Podmiot2K, correct in Podmiot2 |
+| Full return of goods, full advance refund, wrong currency | `KOR` / `KOR_ZAL` (to zero) | Negate all amounts |
+| Wrong seller data (name, address) | `KOR` with `Podmiot1K` | Old data in Podmiot1K, correct in Podmiot1; `P_15 = 0.00` |
+| Wrong buyer data (name, address, not NIP) | `KOR` with `Podmiot2K` | Old data in Podmiot2K, correct in Podmiot2; `P_15 = 0.00` |
+| Other non-amount data (sale date, payment term) | `KOR` | `P_15 = 0.00` |
 
 Ask:
 
@@ -97,6 +99,14 @@ Delta P_13_x = -original_P_13_x
 Delta P_14_x = -original_P_14_x
 Delta P_15   = -original_P_15
 ```
+
+A correction to zero states these negative differences. Putting `0.00` in `P_13_x`, `P_14_x` and
+`P_15` does not zero the invoice.
+
+For a correction of data other than amounts (names, addresses, dates, payment terms): omit all
+`P_13_x` and `P_14_x`, and set `P_15` to `0.00`. Do not repeat the original amounts. Omit
+`FaWiersz` unless a line-level field (such as a line date, PKWiU or GTU) changes; then give the
+line before (`StanPrzed`) and after.
 
 ### Step 5: Generate XML
 
@@ -363,6 +373,10 @@ Validator codes that matter for corrective invoices:
 ## Constraints
 
 - A buyer NIP is never changed by a correction: zero the invoice and reissue.
+- A correction to zero is for exceptional cases, such as a wrong buyer NIP, a full return of goods,
+  a full advance refund or a wrong currency. Most other errors are corrected directly. Missing
+  optional fields, or optional data in a format the buyer dislikes, do not justify a correction to
+  zero.
 - Noty korygujące (buyer-issued correction notes) no longer exist since 1 February 2026. All
   corrections are corrective invoices issued by the seller.
 - Once in KSeF, an invoice cannot be edited or deleted. It is stored for 10 years.

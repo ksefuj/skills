@@ -1,6 +1,6 @@
 # Corrective Invoice Procedures: Official MF Rules
 
-Source: Podręcznik KSeF 2.0, Part II, section 2.13 (February 2026 edition).
+Source: Podręcznik KSeF 2.0, Part II, section 2.13, and MF corrective-invoice guidance.
 
 ## Key Principles
 
@@ -25,6 +25,19 @@ the wrong entity. The procedure is:
 
 Do not correct a NIP to a different value. The wrong-NIP invoice belongs to the entity identified
 by that NIP, so it must be zeroed out, not re-pointed.
+
+## Correction to Zero vs Data-Only Correction
+
+A correction to zero is for exceptional cases, for example: wrong buyer NIP, full return of
+goods, refund of the whole advance, wrong currency. Most other errors are corrected directly. Missing optional fields, or
+optional data in a format the buyer does not accept but FA(3) allows, are not errors that require a
+correction to zero.
+
+- To zero: `P_13_x`, `P_14_x` and `P_15` carry the differences with a minus sign (the negated
+  original amounts). `0.00` in these fields is not a correction to zero.
+- Data other than amounts (seller or buyer name or address, sale date, payment term): omit
+  `P_13_x` and `P_14_x`, set `P_15` to `0.00`. Omit `FaWiersz` unless a line-level field changes
+  (line date, PKWiU, GTU); then give the line before and after.
 
 ## Corrective Invoice Types (§2.13.1)
 
@@ -116,7 +129,12 @@ address, or other non-NIP data changed. Correct data goes in Podmiot2.
 `IDNabywcy` links `Podmiot2K` to the corresponding `Podmiot2` (max 32 chars). Required when
 `Podmiot2K` is present.
 
-A buyer NIP cannot be corrected via `Podmiot2K`. Wrong NIP means zero plus a new invoice.
+A buyer NIP cannot be corrected via `Podmiot2K`. Wrong NIP means zero plus a new invoice. The
+identifier in `Podmiot2K` must match the one in `Podmiot2`.
+
+`Podmiot1K` does not cover a wrong seller NIP either; that also needs a correction to zero. It can
+only happen when the issuer holds permissions for several taxpayers (contexts) and issued the
+invoice in the context of one that did not make the sale.
 
 ## Test Invoices Sent to Production (§3.2.3)
 
